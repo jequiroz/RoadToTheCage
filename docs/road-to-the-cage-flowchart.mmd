@@ -1,0 +1,31 @@
+flowchart TD
+    A([Start]) --> B[Main Menu]
+    B --> C{Menu choice}
+    C -->|New game| D[Create Fighter]
+    C -->|Continue: in progress| F[Lobby]
+    C -->|Continue: completed| J[Conclusion & Contract]
+    C -->|Continue: no career| B
+    C -->|Quit| K([End])
+
+    D --> F
+    F --> G{Lobby choice}
+    G -->|Train| H[Training Center<br/>Repeat training challenges]
+    H --> F
+    G -->|View stats| F
+    G -->|Fight| I{At least 3<br/>training sessions?}
+    I -->|No| F
+    I -->|Yes| L[Combat<br/>Up to 3 rounds; stop on KO]
+    G -->|Main menu| B
+
+    L -->|KO or 3 rounds| J
+    J --> N{Next action}
+    N -->|New fighter| D
+    N -->|Main menu| B
+    N -->|Exit| K
+
+    classDef terminal fill:#e8f3e8,stroke:#2f6b3b,stroke-width:1.5px,color:#17351d;
+    classDef process fill:#eaf2fb,stroke:#35658c,stroke-width:1.2px,color:#142b3d;
+    classDef decision fill:#fff3d6,stroke:#9a6b00,stroke-width:1.2px,color:#4d3500;
+    class A,K terminal;
+    class B,D,F,H,L,J process;
+    class C,G,I,N decision;

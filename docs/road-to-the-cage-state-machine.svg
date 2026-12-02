@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1180" viewBox="0 0 1400 1180" role="img" aria-labelledby="title desc">
+  <title id="title">Road to the Cage state machine</title>
+  <desc id="desc">State machine showing the main menu, fighter creation, lobby, training, combat, conclusion, and exit states with transitions from player selections and game events.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#40566b"/>
+    </marker>
+    <style>
+      .edge { fill:none; stroke:#40566b; stroke-width:2.5; marker-end:url(#arrow); }
+      .state { fill:#eaf2fb; stroke:#35658c; stroke-width:2.5; }
+      .terminal { fill:#e8f3e8; stroke:#2f6b3b; stroke-width:2.5; }
+      .text { font: 22px Arial, sans-serif; font-weight:600; fill:#142b3d; text-anchor:middle; }
+      .small { font: 18px Arial, sans-serif; fill:#273746; }
+      .label { font: 18px Arial, sans-serif; fill:#273746; }
+    </style>
+  </defs>
+  <rect width="1400" height="1180" fill="#ffffff"/>
+
+  <!-- Initial state and main menu -->
+  <circle cx="700" cy="38" r="12" fill="#273746"/>
+  <path class="edge" d="M700 50 V90"/>
+  <rect class="state" x="570" y="90" width="260" height="86" rx="14"/>
+  <text class="text" x="700" y="128">Main Menu</text>
+  <text class="small" x="700" y="154" text-anchor="middle">new • continue • quit</text>
+
+  <!-- Main gameplay states -->
+  <rect class="state" x="570" y="300" width="260" height="86" rx="14"/>
+  <text class="text" x="700" y="339">Fighter Creation</text>
+  <text class="small" x="700" y="365" text-anchor="middle">style and difficulty selected</text>
+
+  <rect class="state" x="570" y="500" width="260" height="86" rx="14"/>
+  <text class="text" x="700" y="539">Lobby</text>
+  <text class="small" x="700" y="565" text-anchor="middle">train • stats • fight</text>
+
+  <rect class="state" x="110" y="500" width="260" height="86" rx="14"/>
+  <text class="text" x="240" y="539">Training</text>
+  <text class="small" x="240" y="565" text-anchor="middle">repeat training challenges</text>
+
+  <rect class="state" x="570" y="760" width="260" height="86" rx="14"/>
+  <text class="text" x="700" y="799">Combat</text>
+  <text class="small" x="700" y="825" text-anchor="middle">rounds until KO or limit</text>
+
+  <rect class="state" x="1050" y="760" width="260" height="86" rx="14"/>
+  <text class="text" x="1180" y="799">Conclusion</text>
+  <text class="small" x="1180" y="825" text-anchor="middle">result and contract outcome</text>
+
+  <!-- Exit state -->
+  <circle cx="700" cy="1100" r="20" fill="#ffffff" stroke="#2f6b3b" stroke-width="4"/>
+  <circle cx="700" cy="1100" r="9" fill="#2f6b3b"/>
+  <text class="small" x="735" y="1107">Exit</text>
+
+  <!-- Main menu transitions -->
+  <path class="edge" d="M570 133 H430 V343 H570"/>
+  <text class="label" x="448" y="214">New game</text>
+  <path class="edge" d="M700 176 V500"/>
+  <text class="label" x="720" y="350">Continue / in progress</text>
+  <path class="edge" d="M830 133 H980 V760 H1050"/>
+  <text class="label" x="1000" y="218">Continue / completed</text>
+  <path class="edge" d="M570 110 H470 V70 H570"/>
+  <text class="label" x="375" y="76">Continue / no career</text>
+  <path class="edge" d="M830 150 H1350 V1100 H720"/>
+  <text class="label" x="1280" y="135">Quit</text>
+
+  <!-- Creation and lobby -->
+  <path class="edge" d="M700 386 V500"/>
+  <text class="label" x="720" y="448">Fighter created</text>
+
+  <!-- Lobby and training loops -->
+  <path class="edge" d="M570 543 H370"/>
+  <text class="label" x="430" y="525">Train</text>
+  <path class="edge" d="M370 543 H570"/>
+  <text class="label" x="430" y="570">Exit training</text>
+  <path class="edge" d="M570 575 H490 V625 H760 V500 H830"/>
+  <text class="label" x="505" y="650">View stats</text>
+  <path class="edge" d="M830 540 H1010 V650 H500 V500 H570"/>
+  <text class="label" x="930" y="635">Return to main menu</text>
+
+  <!-- Combat transitions -->
+  <path class="edge" d="M700 586 V760"/>
+  <text class="label" x="720" y="682">Fight allowed / 3+ sessions</text>
+  <path class="edge" d="M570 570 H450 V700 H570 V760"/>
+  <text class="label" x="265" y="692">Fight blocked / fewer than 3</text>
+  <path class="edge" d="M570 803 H470 V900 H570 V803"/>
+  <text class="label" x="355" y="920">Next round / no KO</text>
+  <path class="edge" d="M830 803 H1050"/>
+  <text class="label" x="915" y="785">KO or 3 rounds</text>
+
+  <!-- Conclusion transitions -->
+  <path class="edge" d="M1180 846 V990 H700 V300"/>
+  <text class="label" x="970" y="972">Create new fighter</text>
+  <path class="edge" d="M1050 803 H960 V200 H830"/>
+  <text class="label" x="925" y="215">Return to main menu</text>
+  <path class="edge" d="M1180 846 V1100 H720"/>
+  <text class="label" x="1210" y="950">Exit game</text>
+</svg>

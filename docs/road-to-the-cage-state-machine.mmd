@@ -1,0 +1,26 @@
+stateDiagram-v2
+    direction TB
+
+    [*] --> MainMenu
+
+    MainMenu --> CharacterCreation: New game
+    MainMenu --> Lobby: Continue / career in progress
+    MainMenu --> Conclusion: Continue / career completed
+    MainMenu --> MainMenu: Continue / no career
+    MainMenu --> [*]: Quit
+
+    CharacterCreation --> Lobby: Fighter created
+
+    Lobby --> Training: Train
+    Training --> Lobby: Exit training
+    Lobby --> Lobby: View stats
+    Lobby --> MainMenu: Return to main menu
+    Lobby --> Lobby: Fight blocked / fewer than 3 sessions
+    Lobby --> Combat: Fight allowed / 3+ sessions
+
+    Combat --> Combat: Next round / no KO
+    Combat --> Conclusion: KO or 3 rounds complete
+
+    Conclusion --> CharacterCreation: Create new fighter
+    Conclusion --> MainMenu: Return to main menu
+    Conclusion --> [*]: Exit game

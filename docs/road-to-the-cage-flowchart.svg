@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1850" viewBox="0 0 1200 1850" role="img" aria-labelledby="title desc">
+  <title id="title">Road to the Cage high-level program flow</title>
+  <desc id="desc">Top-to-bottom flowchart from startup through the main menu, fighter creation, lobby, training, combat, contract conclusion, and exit.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#40566b"/>
+    </marker>
+    <style>
+      .edge { fill:none; stroke:#40566b; stroke-width:2.5; marker-end:url(#arrow); }
+      .label { font: 19px Arial, sans-serif; fill:#273746; }
+      .nodeText { font: 22px Arial, sans-serif; font-weight:600; fill:#142b3d; text-anchor:middle; }
+      .smallText { font: 18px Arial, sans-serif; fill:#142b3d; text-anchor:middle; }
+      .terminal { fill:#e8f3e8; stroke:#2f6b3b; stroke-width:2.5; }
+      .process { fill:#eaf2fb; stroke:#35658c; stroke-width:2.5; }
+      .decision { fill:#fff3d6; stroke:#9a6b00; stroke-width:2.5; }
+    </style>
+  </defs>
+  <rect width="1200" height="1780" fill="#ffffff"/>
+
+  <!-- Main vertical spine -->
+  <path class="edge" d="M600 88 V145"/>
+  <path class="edge" d="M600 235 V300"/>
+  <path class="edge" d="M600 400 V455"/>
+  <path class="edge" d="M600 555 V610"/>
+  <path class="edge" d="M600 710 V770"/>
+  <path class="edge" d="M600 870 V930"/>
+  <path class="edge" d="M600 1030 V1085"/>
+  <path class="edge" d="M600 1185 V1240"/>
+  <path class="edge" d="M600 1340 V1550"/>
+
+  <!-- Start -->
+  <rect class="terminal" x="505" y="30" width="190" height="58" rx="29"/>
+  <text class="nodeText" x="600" y="67">Start</text>
+
+  <!-- Main menu -->
+  <rect class="process" x="480" y="145" width="240" height="90" rx="8"/>
+  <text class="nodeText" x="600" y="180">Main Menu</text>
+  <text class="smallText" x="600" y="208">New • Continue • Quit</text>
+
+  <!-- Menu choice -->
+  <polygon class="decision" points="600,300 700,350 600,400 500,350"/>
+  <text class="nodeText" x="600" y="346">Menu choice</text>
+
+  <!-- Character creation -->
+  <rect class="process" x="480" y="455" width="240" height="100" rx="8"/>
+  <text class="nodeText" x="600" y="492">Create Fighter</text>
+  <text class="smallText" x="600" y="522">Style and difficulty</text>
+
+  <!-- Lobby -->
+  <rect class="process" x="480" y="610" width="240" height="100" rx="8"/>
+  <text class="nodeText" x="600" y="649">Lobby</text>
+  <text class="smallText" x="600" y="679">Train • Stats • Fight</text>
+
+  <!-- Lobby choice -->
+  <polygon class="decision" points="600,770 700,820 600,870 500,820"/>
+  <text class="nodeText" x="600" y="816">Lobby choice</text>
+
+  <!-- Training -->
+  <rect class="process" x="480" y="930" width="240" height="100" rx="8"/>
+  <text class="nodeText" x="600" y="966">Training Center</text>
+  <text class="smallText" x="600" y="996">Repeat training challenges</text>
+
+  <!-- Training gate -->
+  <polygon class="decision" points="600,1085 700,1135 600,1185 500,1135"/>
+  <text class="nodeText" x="600" y="1128">At least 3</text>
+  <text class="smallText" x="600" y="1150">sessions?</text>
+
+  <!-- Combat -->
+  <rect class="process" x="480" y="1240" width="240" height="100" rx="8"/>
+  <text class="nodeText" x="600" y="1276">Combat</text>
+  <text class="smallText" x="600" y="1306">Up to 3 rounds; stop on KO</text>
+
+  <!-- Conclusion -->
+  <rect class="process" x="480" y="1550" width="240" height="100" rx="8"/>
+  <text class="nodeText" x="600" y="1586">Conclusion</text>
+  <text class="smallText" x="600" y="1616">Show result and contract</text>
+
+  <!-- Next action and end -->
+  <polygon class="decision" points="600,1705 700,1755 600,1805 500,1755"/>
+  <text class="nodeText" x="600" y="1750">Next action</text>
+  <rect class="terminal" x="965" y="1718" width="160" height="58" rx="29"/>
+  <text class="nodeText" x="1045" y="1755">End</text>
+
+  <!-- Branches from menu choice -->
+  <path class="edge" d="M500 350 H270 V505 H480"/>
+  <text class="label" x="295" y="338">New game</text>
+  <path class="edge" d="M700 350 H930 V650 H720"/>
+  <text class="label" x="770" y="338">Continue: in progress</text>
+  <path class="edge" d="M700 350 H1040 V1550 H720"/>
+  <text class="label" x="945" y="338">Continue: completed</text>
+  <path class="edge" d="M600 300 V270 H830 V215"/>
+  <text class="label" x="735" y="263">Quit</text>
+  <path class="edge" d="M500 350 H390 V235 H480"/>
+  <text class="label" x="392" y="322">Continue: no career</text>
+
+  <!-- Lobby branches -->
+  <path class="edge" d="M500 820 H270 V980 H480"/>
+  <text class="label" x="292" y="805">Train</text>
+  <path class="edge" d="M500 820 H190 V690 H480"/>
+  <text class="label" x="205" y="674">View stats</text>
+  <path class="edge" d="M700 820 H840 V1135 H700"/>
+  <text class="label" x="735" y="805">Fight</text>
+  <path class="edge" d="M700 820 H930 V650 H720"/>
+  <text class="label" x="865" y="805">Main menu</text>
+
+  <!-- Training loop and gate -->
+  <path class="edge" d="M600 1030 V1055 H790 V640 H720"/>
+  <text class="label" x="810" y="1000">Exit training</text>
+  <path class="edge" d="M500 1135 H350 V980 H480"/>
+  <text class="label" x="360" y="1118">No</text>
+  <path class="edge" d="M600 1185 V1240"/>
+  <text class="label" x="625" y="1215">Yes</text>
+
+  <!-- Combat completion -->
+  <text class="label" x="625" y="1450">KO or 3 rounds</text>
+
+  <!-- Post-conclusion actions -->
+  <path class="edge" d="M500 1755 H270 V505 H480"/>
+  <text class="label" x="300" y="1737">New fighter</text>
+  <path class="edge" d="M500 1755 H120 V350 H500"/>
+  <text class="label" x="132" y="1510">Main menu</text>
+  <path class="edge" d="M700 1755 H965"/>
+  <text class="label" x="785" y="1737">Exit</text>
+</svg>
